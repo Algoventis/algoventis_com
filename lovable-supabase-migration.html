@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de" data-title-en="Migrate Lovable Cloud &amp; Supabase to your own Postgres | Algoventis">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovable Cloud &amp; Supabase migrieren: eigenes Postgres | Algoventis</title>
+    <meta name="description" content="Lovable-App mit Lovable Cloud oder Supabase auf eigenes Postgres und Hosting migrieren: Login, Zugriffsregeln, Edge Functions, Storage, Deployment und Überwachung. Algoventis GmbH, Schweiz.">
+    <meta name="author" content="Sebastian Hartnick, Algoventis GmbH">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://algoventis.com/lovable-supabase-migration.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Algoventis">
+    <meta property="og:url" content="https://algoventis.com/lovable-supabase-migration.html">
+    <meta property="og:title" content="Lovable Cloud &amp; Supabase auf eigene Infrastruktur – Algoventis">
+    <meta property="og:description" content="Lovable-App mit Supabase auf eigenes Postgres und Hosting migrieren, ohne neu anzufangen. Login, Zugriffsregeln, Functions, Storage, CI/CD und Monitoring.">
+    <meta property="og:image" content="https://algoventis.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="de_CH">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lovable Cloud &amp; Supabase auf eigene Infrastruktur – Algoventis">
+    <meta name="twitter:description" content="Lovable-App mit Supabase auf eigenes Postgres und Hosting migrieren, ohne neu anzufangen.">
+    <meta name="twitter:image" content="https://algoventis.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#FAFAF8">
+
+    <link rel="preload" href="assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css?v=20261122">
+    <script src="assets/site.js?v=20261122"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="9fad23b6-23d4-4e14-80fa-bf0164866979" data-domains="algoventis.com" data-do-not-track="true"></script>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">algo<span>ventis</span></a>
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr-only" data-de-only>Menü</span><span class="sr-only" data-en-only>Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html#packages"><span data-de-only>App-Check</span><span data-en-only>App check</span></a>
+            <a href="index.html#criteria"><span data-de-only>Kriterien</span><span data-en-only>Criteria</span></a>
+            <a href="index.html#services"><span data-de-only>Weitere Leistungen</span><span data-en-only>More services</span></a>
+            <a href="index.html#about"><span data-de-only>Über mich</span><span data-en-only>About</span></a>
+            <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button data-set="de" lang="de" aria-label="Deutsch">DE</button><button data-set="en" lang="en" aria-label="English">EN</button></div>
+            <a href="index.html#contact" class="nav-cta"><span data-de-only>Kontakt</span><span data-en-only>Get in touch</span></a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<div class="hero">
+    <div class="hero-badge">Lovable Cloud · Supabase</div>
+    <h1><span data-de-only>Lovable &amp; Supabase <em>auf eigene Infrastruktur.</em></span><span data-en-only>Lovable &amp; Supabase <em>onto infrastructure you own.</em></span></h1>
+    <p class="hero-sub"><span data-de-only>Ihre Lovable-App läuft, aber Daten, Login und Hosting hängen an Lovable Cloud oder Supabase? Ich migriere sie auf ein eigenes Postgres und ein sauberes Hosting, ohne dass Sie neu anfangen müssen.</span><span data-en-only>Your Lovable app works, but data, login and hosting depend on Lovable Cloud or Supabase? I migrate it to your own Postgres and proper hosting, without starting over.</span></p>
+    <div class="hero-actions">
+        <a href="https://calendly.com/algoventis-info/30min" target="_blank" rel="noopener" class="btn-primary" data-umami-event="calendly-migration-hero"><span data-de-only>Kostenloses Erstgespräch buchen</span><span data-en-only>Book a free intro call</span></a>
+        <a href="index.html#criteria" class="btn-secondary"><span data-de-only>Kriterien für Produktionsreife</span><span data-en-only>Production-readiness criteria</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+</div>
+
+<hr class="divider">
+
+<section>
+    <div class="section-label"><span data-de-only>Ablauf</span><span data-en-only>Process</span></div>
+    <h2 class="section-title"><span data-de-only>So läuft die Migration</span><span data-en-only>How the migration works</span></h2>
+    <p class="section-desc"><span data-de-only>Die Daten umzuziehen ist der einfache Teil. Der eigentliche Aufwand steckt im Drumherum, und genau darum kümmere ich mich. Manchmal ist ein selbst gehostetes Supabase der kürzere Weg als eigenes Postgres. Das kläre ich im Check.</span><span data-en-only>Moving the data is the easy part. The real work is everything around it, and that's what I take care of. Sometimes a self-hosted Supabase is a shorter path than plain Postgres. I clarify that in the check.</span></p>
+    <div class="card-grid cols-3">
+        <div class="card"><div class="card-num">01</div><h3><span data-de-only>Bestandsaufnahme</span><span data-en-only>Assessment</span></h3><p><span data-de-only>Code aus GitHub, Datenbank-Schema, Policies, Functions und Storage sichten.</span><span data-en-only>Review the code from GitHub, the database schema, policies, functions and storage.</span></p></div>
+        <div class="card"><div class="card-num">02</div><h3><span data-de-only>Datenbank</span><span data-en-only>Database</span></h3><p><span data-de-only>Lovable Cloud und Supabase sind Postgres. Mit eigenem Supabase-Konto ziehen Schema und Daten direkt um. Bei Lovable Cloud fehlt der direkte Datenbankzugang, dort plane ich den Export im Check.</span><span data-en-only>Lovable Cloud and Supabase are Postgres. With your own Supabase account, schema and data move over directly. Lovable Cloud has no direct database access, so I plan the export in the check.</span></p></div>
+        <div class="card"><div class="card-num">03</div><h3><span data-de-only>Login &amp; Zugriffsregeln</span><span data-en-only>Login &amp; access rules</span></h3><p><span data-de-only>Supabase Auth und Row-Level-Security in eine eigene, geprüfte Lösung überführen.</span><span data-en-only>Move Supabase Auth and row-level security to your own, reviewed setup.</span></p></div>
+        <div class="card"><div class="card-num">04</div><h3><span data-de-only>Functions &amp; Storage</span><span data-en-only>Functions &amp; storage</span></h3><p><span data-de-only>Edge Functions in eine eigene API überführen, Dateien in eigenen Object Storage.</span><span data-en-only>Turn edge functions into your own API and move files to your own object storage.</span></p></div>
+        <div class="card"><div class="card-num">05</div><h3><span data-de-only>Betrieb</span><span data-en-only>Operations</span></h3><p><span data-de-only>Automatische Auslieferung, Testumgebung, Backups, SSL sowie Überwachung und Alarme (z. B. Grafana, Prometheus).</span><span data-en-only>Automated releases, test environment, backups, SSL, plus monitoring and alerts (e.g. Grafana, Prometheus).</span></p></div>
+        <div class="card"><div class="card-num">06</div><h3><span data-de-only>Übergabe</span><span data-en-only>Handover</span></h3><p><span data-de-only>Dokumentation und Übergabe. Auf Wunsch bleibe ich für Wartung und Weiterentwicklung an Bord.</span><span data-en-only>Documentation and handover. If you want, I stay on for maintenance and further development.</span></p></div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<section>
+    <div class="section-label"><span data-de-only>Fallbericht</span><span data-en-only>Case study</span></div>
+    <h2 class="section-title"><span data-de-only>Aus der Praxis: eine SaaS-Plattform aus Lovable und Supabase</span><span data-en-only>From practice: a SaaS platform built with Lovable and Supabase</span></h2>
+    <p class="section-desc"><span data-de-only>Eine gewachsene Lovable-App, kurz vor dem produktiven Einsatz mit sensiblen Daten.</span><span data-en-only>A grown Lovable app, shortly before going into production with sensitive data.</span></p>
+    <div class="card-grid cols-3">
+        <div class="card"><h3><span data-de-only>Ausgangslage</span><span data-en-only>Starting point</span></h3><p><span data-de-only>Über 20'000 Zeilen Code mit Edge Functions, Storage und Login über Supabase. Die App lief, sollte aber in den produktiven Einsatz.</span><span data-en-only>More than 20,000 lines of code with edge functions, storage and login via Supabase. The app worked, but was about to go into production.</span></p></div>
+        <div class="card"><h3>Check</h3><p><span data-de-only>15 Befunde, 3 davon kritisch. Typische Muster: Schnittstellen ohne Anmeldung, Uploads ohne Limit und zu offene Zugriffsregeln in der Datenbank.</span><span data-en-only>15 findings, 3 of them critical. Typical patterns: endpoints without login, uploads without limits and overly open access rules in the database.</span></p></div>
+        <div class="card"><h3><span data-de-only>Ergebnis</span><span data-en-only>Result</span></h3><p><span data-de-only>Alle kritischen und hohen Befunde sind behoben. Der Umzug auf eigene Infrastruktur läuft gerade.</span><span data-en-only>All critical and high-severity findings are fixed. The move to its own infrastructure is in progress.</span></p></div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<section class="cta-section">
+    <h2 class="section-title"><span data-de-only>Bereit für den Umzug?</span><span data-en-only>Ready to move?</span></h2>
+    <p class="section-desc"><span data-de-only>Kostenloses Erstgespräch, klare Einschätzung, Aufwandsschätzung nach dem Check.</span><span data-en-only>Free intro call, clear assessment, effort estimate after the check.</span></p>
+    <div class="hero-actions">
+        <a href="https://calendly.com/algoventis-info/30min" target="_blank" rel="noopener" class="btn-primary" data-umami-event="calendly-migration-kontakt"><span data-de-only>Kostenloses Erstgespräch buchen</span><span data-en-only>Book a free intro call</span></a>
+        <a href="mailto:sebastian@algoventis.com?subject=Anfrage%20algoventis.com" class="btn-secondary" data-umami-event="mail-migration">sebastian@algoventis.com</a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-left">
+            <span>&copy; 2026 Algoventis GmbH</span>
+            <div class="footer-links">
+                <a href="lovable-supabase-migration.html"><span data-de-only>Lovable migrieren</span><span data-en-only>Migrate Lovable</span></a>
+                <a href="privacy.html"><span data-de-only>Datenschutz</span><span data-en-only>Privacy</span></a>
+                <a href="imprint.html"><span data-de-only>Impressum</span><span data-en-only>Imprint</span></a>
+            </div>
+        </div>
+        <div class="footer-right">
+            <a href="https://github.com/goir" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/sebastian-hartnick-b2622a175/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <span class="swiss-flag" aria-hidden="true"></span>
+            <span data-de-only>Entwickelt in der Schweiz</span><span data-en-only>Built in Switzerland</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

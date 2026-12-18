@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396">
+  <rect width="1584" height="396" fill="#FAFAF8"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E8E7E3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1584" height="396" fill="url(#grid)" opacity="0.5"/>
+
+  <!-- Left side stays decorative: the profile photo covers it -->
+  <circle cx="150" cy="320" r="80" fill="#C8102E" opacity="0.08"/>
+  <circle cx="250" cy="100" r="120" fill="#C8102E" opacity="0.05"/>
+  <circle cx="50" cy="200" r="60" fill="#1A1A18" opacity="0.03"/>
+
+  <rect x="1578" y="0" width="6" height="396" fill="#C8102E"/>
+
+  <text x="1524" y="80" font-family="'DM Sans', system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" fill="#1A1A18" text-anchor="end">algo<tspan fill="#C8102E">ventis</tspan></text>
+
+  <text x="1524" y="168" font-family="'DM Sans', system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5" fill="#1A1A18" text-anchor="end">Ihre App ist gebaut.</text>
+  <text x="1524" y="232" font-family="'DM Sans', system-ui, -apple-system, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5" fill="#C8102E" text-anchor="end">Jetzt muss sie laufen.</text>
+
+  <text x="1524" y="288" font-family="'DM Sans', system-ui, -apple-system, sans-serif" font-size="24" fill="#5C5C57" text-anchor="end">Vibe-Coding-Apps produktionsreif · KI-Integration · DevOps &amp; Cloud</text>
+
+  <text x="1524" y="340" font-family="'DM Sans', system-ui, -apple-system, sans-serif" font-size="18" fill="#5C5C57" text-anchor="end">algoventis.com · Schweiz</text>
+</svg>
